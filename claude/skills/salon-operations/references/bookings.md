@@ -17,7 +17,7 @@ cambiar, reagendar, reprogramar* mean moving. Bookings are **pending** by defaul
      can take it. Read them grouped: "a las 10 con María o con Ana, a las 11 solo con María",
      so the user picks hour and person at once.
    - two professionals share a name → `list_staff` gives each one's email or handle; ask which
-     one using the handle or the start of the email. Never guess.
+     one by that ("¿la María de maria@…?"), never guess.
 5. **Read the appointment back in one short message**: client, day, time, service(s) with the
    price when the catalogue gave one, professional, and the SALON by name. Ask exactly:
    **"¿Me confirmas si está correcto para agendar la cita?"**

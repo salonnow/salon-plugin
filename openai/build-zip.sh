@@ -47,8 +47,6 @@ trap 'rm -rf "$stage"' EXIT
 cp "$openai_dir/plugin.json" "$openai_dir/mcp.json" "$repo/LICENSE" "$repo/NOTICE" "$stage/"
 cp -R "$openai_dir/assets" "$stage/assets"
 cp -R "$claude_dir/skills" "$stage/skills"
-mkdir -p "$stage/skills/salon-operations/agents"
-cp "$openai_dir/agents/openai.yaml" "$stage/skills/salon-operations/agents/openai.yaml"
 find "$stage" -name '.DS_Store' -delete
 
 mkdir -p "$dist"
@@ -58,7 +56,7 @@ rm -f "$out"
 
 # Read the listing once: under pipefail, `unzip | grep -q` fails on grep's early exit (SIGPIPE).
 entries="$(unzip -Z1 "$out")"
-for required in plugin.json mcp.json LICENSE NOTICE assets/logo.png assets/icon.png skills/salon-operations/SKILL.md skills/salon-operations/agents/openai.yaml; do
+for required in plugin.json mcp.json LICENSE NOTICE assets/logo.png assets/icon.png skills/salon-operations/SKILL.md; do
   grep -qx "$required" <<< "$entries" || { echo "build-zip: $required missing from the archive" >&2; exit 2; }
 done
 
