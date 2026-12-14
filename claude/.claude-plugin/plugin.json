@@ -1,7 +1,8 @@
 {
   "name": "salon",
   "version": "1.0.4",
-  "description": "Opera tu salón de belleza en SALON desde Claude: citas, bloqueos de agenda, menú, clientas, ventas, estado de cuenta y mensajes de WhatsApp que envía una persona — con el conector Salon (mcp.salon.now).",
+  "description": "Opera tu salón de belleza en la plataforma SALON desde Claude: citas/reservas, bloqueos de agenda, menú, clientas, ventas, estado de cuenta y mensajes de WhatsApp que envía una persona — con el conector Salon.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "SALON NOW INC",
     "url": "https://salon.mx"
