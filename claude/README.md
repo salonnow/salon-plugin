@@ -1,4 +1,4 @@
-# Salon — Claude plugin
+# Salon for Claude
 
 Run your beauty salon on **SALON** from Claude, by text or by voice: book, move, confirm and
 cancel appointments; block hours of the agenda for the salon or one professional; keep the menu
