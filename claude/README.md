@@ -1,70 +1,44 @@
 # Salon — Claude plugin
 
-Run your beauty salon on **SALON** from Claude, by text or by voice: book, move, confirm and
-cancel appointments; block hours of the agenda for the salon or one professional; keep the menu
-and the professionals' assignments; add and update clients and read the client portfolio; see
-closed months and today's sales; check the salon's own SALON subscription status (read-only —
-payment happens in the SALON app); and write WhatsApp messages to clients that a person at the
-salon then sends from the salon's own WhatsApp. Spanish-first, built for Mexican salons.
+Manage your beauty salon on the **SALON platform** from Claude, by text or voice. The plugin
+is designed for Mexican salons and works primarily in Spanish.
 
-The plugin bundles two things:
+- Book, move, confirm or cancel appointments. Block time for one professional or the whole salon.
+- Update the service menu, staff assignments and client records.
+- Review your client portfolio, sales for closed months and today's sales.
+- Check your salon's subscription status. This is read-only; payments happen on the SALON platform.
+- Prepare WhatsApp messages for someone at the salon to send.
 
-- the **Salon connector** — the MCP server at `https://mcp.salon.now/mcp`, which reads and
-  writes your salon's data through the SALON API under your own SALON account;
-- the **`salon-operations` skill** — the workflow playbooks (which tool first, what to read back
-  before a write, how a message to a client is written) and the output style, so Claude does
-  not have to work the sequence out from tool names every conversation.
+The Salon connector reads and writes data under your account. The `salon-operations` skill
+helps Claude choose the right tools, describe proposed changes and ask for confirmation.
 
-## How to connect
+## Account and permissions
 
-1. Install the plugin in Claude (the connector appears under **Connectors**).
-2. Connect it: Claude sends you to `login.salon.now`, where you sign in with your SALON account
-   and see exactly which permissions the connector asks for (sales, bookings, clients, contact).
-3. Grant them. From then on Claude operates the salons your SALON profile is authorised for —
-   the same permissions the app gives you, nothing more.
-
-A SALON account is required (`https://salon.mx`). Which of your people may use the connector is
-decided by the salon's owner in the SALON app.
+You need an account on the SALON platform. The salon owner decides who can use the connector.
+During sign-in, you see the permissions requested for sales, appointments, client records and
+contact information. The connector can only access salons and actions your account allows.
 
 ## What data flows, and where
 
-- Everything Claude reads or changes goes to **one destination only**: `mcp.salon.now`, the
-  SALON connector, which in turn calls the SALON API under your account. The plugin itself
-  stores nothing and calls nothing else.
-- Tool results — appointments, client names, sales figures — become part of your conversation
-  on Claude and are kept by it like any other message in that conversation.
-- Phone numbers that come from SALON are shown masked, and the connector never reads a number
-  out. One exception you ask for explicitly: when you request WhatsApp links for an audience
-  you confirmed, each `wa.me` link carries that client's full number inside the link (that is
-  what makes it open the chat), and those links are part of your conversation too.
-- The connector never sends a message by itself: a WhatsApp message is left in the SALON app's
-  queue (or handed to you as a link) and a person sends it.
-- Every write — a booking, a cancellation, a block, a menu change, a new client, a queued
-  message — is read back to you and happens only after you say yes. Asking it not to ask
-  ("no me preguntes") does not skip that question.
-
-## The OpenAI package (`openai/`)
-
-The same connector and the same skill go to ChatGPT's plugin directory as a ZIP in OpenAI's own
-layout. Each plugin has its own folder in the repository: this one is `claude/` (the Anthropic
-directory is pointed at it, so it never scans OpenAI's files), and `openai/` holds only what
-OpenAI adds — `plugin.json` (the Agent Plugins manifest with the listing, the review test cases
-and the publication fields under `extensions.com.openai`), `mcp.json` (the one remote server,
-OAuth with dynamic client registration) and `assets/` (the SALON mark). The skill is **not**
-copied there: it lives once, in `claude/skills/`, and `openai/build-zip.sh` assembles
-`dist/salon-openai-<version>.zip` from the OpenAI folder plus that skill. The script refuses when the two manifests disagree on the
-version — one public version (the connector's `CONNECTOR_VERSION`, this manifest, the OpenAI
-manifest), bumped together. The demo video URL travels in `review.demo_recording_url`;
-reviewer credentials are typed in OpenAI's dashboard, and the ZIP never carries them.
+- The plugin uses one remote service, the Salon connector, which calls the SALON platform API
+  under your account. The plugin itself stores nothing and calls no other service.
+- Tool results, including appointments, client names and sales figures, become part of your
+  Claude conversation and are retained like other messages in that conversation.
+- Client phone numbers returned by the connector are masked. If you explicitly request WhatsApp
+  links for a confirmed audience, each link contains the client's full number so it can open
+  the chat. Those links also become part of your conversation.
+- The connector never sends a message. A person at the salon sends it from the WhatsApp queue
+  on the SALON platform or opens a link to send it from WhatsApp.
+- Before any change, Claude reads it back and waits for your explicit confirmation. Asking Claude
+  to skip the question does not waive that requirement.
 
 ## Support
 
-Write to **soporte@salon.now** (or support@salon.now). To cut the connection, revoke it in
-Claude's connector settings or write to the same address and it is removed the same day.
+Contact **soporte@salon.now** or **support@salon.now**. You can revoke access in Claude's
+connector settings or ask support to remove the connection the same day.
 
 ## Licence and trademarks
 
-Licensed under the Apache License, Version 2.0 — see `LICENSE`. The names SALON and SALON NOW,
-and the SALON domains, are the property of SALON NOW INC and are not licensed with this plugin;
-see `NOTICE`. A copy or modification of this plugin may not be presented as SALON, as SALON NOW,
-or as an official SALON NOW INC product.
+Licensed under the Apache License, Version 2.0. The names SALON and SALON NOW and their domains
+are the property of SALON NOW INC and are not licensed with this plugin. A copy or modification
+of this plugin may not be presented as SALON, as SALON NOW, or as an official SALON NOW INC product.

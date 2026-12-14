@@ -1,6 +1,6 @@
 ---
 name: salon-operations
-description: Operate a beauty salon on SALON through the Salon connector (mcp.salon.now) — appointments (find the client, check free times, read back, book; move, confirm, cancel), agenda blocks (block the salon or one professional, one block per day, remove a block), the service menu and the professionals, clients and the client portfolio, sales (closed months and today), birthdays, and WhatsApp outreach that a person sends. Use whenever the user talks about their salon — citas, reservas, agenda, bloqueos, clientas, servicios, precios, ventas, cumpleaños, mensajes, campañas — or names the Salon connector, in any language.
+description: Operate a beauty salon on the SALON platform through the Salon connector — appointments (find the client, check free times, read back, book; move, confirm, cancel), agenda blocks (block the salon or one professional, one block per day, remove a block), the service menu and the professionals, clients and the client portfolio, sales (closed months and today), birthdays, and WhatsApp outreach that a person sends. Use whenever the user talks about their salon — citas, reservas, agenda, bloqueos, clientas, servicios, precios, ventas, cumpleaños, mensajes, campañas — or names the Salon connector, in any language.
 ---
 
 # Operating a salon with the Salon connector
@@ -56,8 +56,8 @@ Read the one reference the request needs; two when the request spans them (a bir
 that also books: birthdays + bookings).
 
 The salon's own SALON plan, dates or amount pending ("¿cuánto le debo a SALON?") need no
-reference: `get_billing_status` is read-only, payment is made in the SALON app, and the only
-link to give is its `app_salon_billing_link` (app.salon.mx/admin/billing) — never another one.
+reference: `get_billing_status` is read-only. Payment happens on the SALON platform. Only share
+`app_salon_billing_link` as returned by that tool — never construct or substitute a link.
 
 ## Output style
 
