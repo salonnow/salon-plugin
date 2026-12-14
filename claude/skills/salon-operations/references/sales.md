@@ -30,13 +30,17 @@ Two tools, two different things:
 
 ## "¿Por qué vendí menos el sábado?" / "¿Cómo viene la próxima semana?"
 
-Bring the outside world in YOURSELF: with the salon's city, country and timezone from
-`list_salons`, use your own web search or knowledge for the weather, local events (concerts,
-matches, fairs), public and regional holidays, paydays (quincena, fin de mes) and the school
-calendar, and cross them with the days SALON returned. SALON's figures are the facts; the
-outside causes are ESTIMATES — say "probablemente" or "puede explicar parte de", never state
-them as SALON's data, and if you find nothing, say so rather than invent a cause. SALON never
-fetches weather or events itself.
+Use the salon's address and timezone from `list_salons`. Determine the dates in local time;
+never infer the city from the timezone. Use your own knowledge or, when available in this
+conversation, web search for weather, local events (concerts, matches, fairs), public and
+regional holidays, paydays (quincena, fin de mes) and the school calendar.
+Limit business context in searches to the city, country and dates. Include the state only
+when needed to distinguish cities with the same name. Never include
+salon, staff or client names, contact details, sales figures or any other account data.
+Compare the public information with the returned sales days in this conversation, not in the
+search. The SALON platform provides the figures; explanations based on external events are
+ESTIMATES. Say "probablemente" or "puede explicar parte de". If you find no evidence, say so
+rather than inventing a cause. The connector never fetches weather or events itself.
 
 ## Good output
 

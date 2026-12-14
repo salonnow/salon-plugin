@@ -1,7 +1,7 @@
 {
   "name": "salon",
   "version": "1.0.4",
-  "description": "Gestiona tu salón de belleza en la plataforma SALON desde Claude: citas/reservas, bloqueos de agenda, menú, clientas, ventas, estado de cuenta y mensajes de WhatsApp que envía una persona.",
+  "description": "Gestiona citas/reservas, bloqueos de agenda, servicios y clientas en la plataforma SALON. Consulta ventas y el estado de tu suscripción (solo lectura). Prepara mensajes de WhatsApp que tú envías. Claude te pide confirmar cada cambio.",
   "author": {
     "name": "SALON NOW INC",
     "url": "https://salon.mx"
@@ -13,5 +13,5 @@
   "supportUrl": "https://salon.mx/conector",
   "repository": "https://github.com/salonnow/salon-plugin",
   "license": "Apache-2.0",
-  "keywords": ["salon", "beauty", "bookings", "clients", "whatsapp", "mcp"]
+  "keywords": ["salon", "belleza", "citas", "reservas", "agenda", "clientas", "ventas", "whatsapp", "beauty", "bookings"]
 }
